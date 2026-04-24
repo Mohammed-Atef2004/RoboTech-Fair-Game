@@ -1,0 +1,67 @@
+﻿@model IEnumerable<OOPAlgoQuizGame.Models.Winner>
+@{
+    ViewData["Title"] = "Leaderboard";
+}
+
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1 class="display-5 fw-bold text-warning">
+      &#x1F3C6; لوحة الشرف
+    </h1>
+    <p class="text-muted">أفضل اللاعبين حسب النتيجة ووقت الإنجاز</p>
+  </div>
+
+  @if (!Model.Any())
+  {
+    <div class="alert alert-info text-center">
+             مفيش لاعبين مميزين لحد دلوقتي.جاهز تكون اول واحد؟!
+    </div>
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table table-hover table-bordered align-middle shadow-sm">
+        <thead class="table-dark text-center">
+          <tr>
+            <th>الترتيب</th>
+            <th>الاسم</th>
+            <th>الإيميل</th>
+            <th>النتيجة</th>
+            <th>الوقت (ثانية)</th>
+            <th>التاريخ</th>
+          </tr>
+        </thead>
+        <tbody>
+          @{int rank = 1;}
+          @foreach (var w in Model)
+          {
+            <tr class="@(rank==1?"table-warning":rank==2?"table-secondary":rank==3?"table-light":"")">
+              <td class="text-center fw-bold">
+                @if (rank == 1)     { <text>&#x1F947;</text> }
+                else if (rank == 2) { <text>&#x1F948;</text> }
+                else if (rank == 3) { <text>&#x1F949;</text> }
+                else                { @rank }
+              </td>
+              <td>@w.Name</td>
+              <td>@w.Email</td>
+              <td class="text-center">
+                <span class="badge bg-success fs-6">@w.Score%</span>
+              </td>
+              <td class="text-center">@Math.Round(w.CompletionTimeSeconds, 1)</td>
+              <td class="text-center">
+                @w.DateAchieved.ToString("dd MMM yyyy  HH:mm") UTC
+              </td>
+            </tr>
+            rank++;
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <div class="text-center mt-4">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary ms-3 px-4">
+      &#x1F3E0; الرئيسية
+    </a>
+  </div>
+</div>

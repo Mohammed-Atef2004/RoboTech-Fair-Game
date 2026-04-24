@@ -1,0 +1,135 @@
+﻿@model OOPAlgoQuizGame.ViewModels.QuizSessionViewModel
+
+@{
+    ViewData["Title"] = "Result";
+
+    bool winner = Model.Score >= 70;
+
+    string colour = Model.Score >= 90 ? "success"
+                  : Model.Score >= 70 ? "primary"
+                  : "danger";
+
+    string emoji = Model.Score >= 90 ? "🏆"
+                 : Model.Score >= 70 ? "👍"
+                 : "😢";
+
+    double time = Model.CompletionTimeSeconds;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card border-0 shadow text-center">
+
+                <!-- HEADER -->
+                <div class="card-header bg-@colour text-white py-3">
+                    <h3 class="mb-0">@emoji المسابقة خلصت!</h3>
+                </div>
+
+                <!-- BODY -->
+                <div class="card-body p-5">
+
+                    <p class="fs-5 text-muted">
+                        أحسنت، <strong>@Model.Name</strong>!
+                    </p>
+
+                    <!-- SCORE + STATS -->
+                    <div class="my-4">
+
+                        <div class="display-1 fw-bold text-@colour">
+                            @Model.Score%
+                        </div>
+
+                        <p class="text-muted mt-2">
+                            @Model.CorrectAnswers من @Model.QuestionIds.Count سؤال
+                        </p>
+
+                        <hr />
+
+                        <div class="mb-3">
+                            <h5 class="mb-1">⏱️ وقت الحل</h5>
+                            <span class="fw-bold">@Math.Round(time, 1) ثانية</span>
+                        </div>
+
+                        <div class="mb-2 text-muted small">
+                            🧠 الترتيب يعتمد على:
+                            <strong>الـ Score أولاً</strong> ثم <strong>الوقت</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- PROGRESS BAR -->
+                    <div class="progress mb-4" style="height:28px; border-radius:14px;">
+                        <div class="progress-bar bg-@colour"
+                             role="progressbar"
+                             style="width:@Model.Score%">
+                            @Model.Score%
+                        </div>
+                    </div>
+
+                    <!-- MESSAGE -->
+                    @if (Model.Score >= 70)
+                    {
+                        <div class="alert alert-success">
+                            🎉 ممتاز! دخلت مستوى التميّز (70%+)
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary">
+                            حاول توصل لـ 70% علشان تدخل التميّز 💪
+                        </div>
+                    }
+
+                    <!-- RANK LABEL -->
+                    <div class="alert alert-info mt-3">
+                        🏅 مستواك:
+                        <strong>
+                            @(Model.Score >= 90 ? "Legend"
+                                                        : Model.Score >= 80 ? "Expert"
+                                                        : Model.Score >= 70 ? "Good"
+                                                        : "Beginner")
+                        </strong>
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+
+                        <a asp-controller="Admin" asp-action="Winners"
+                           class="btn btn-outline-success px-4">
+                            🏆 لوحة الشرف
+                        </a>
+
+                        <a asp-controller="Home" asp-action="Index"
+                           class="btn btn-outline-secondary px-4">
+                            🏠 الرئيسية
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #eef2ff, #f0fdf4);
+    }
+
+    .card {
+        border-radius: 18px;
+    }
+
+    .progress {
+        background: #eee;
+    }
+
+    .card-header {
+        border-radius: 18px 18px 0 0 !important;
+    }
+</style>

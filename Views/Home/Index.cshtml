@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "يلا نلعب";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="card border-0 shadow-lg rounded-4 text-center overflow-hidden">
+
+                <!-- Top Gradient -->
+                <div style="height:8px; background: linear-gradient(90deg,#4f46e5,#22c55e,#f59e0b);"></div>
+
+                <div class="card-body p-5">
+
+                    <div class="mb-4" style="font-size:4rem;">🎮</div>
+
+                    <h1 class="fw-bold mb-3" style="color:#4f46e5;">
+                        جاهز تلعب؟ 🤔
+                    </h1>
+
+                    <p class="text-muted mb-4 fs-5">
+                        هتدخل على أسئلة عشوائية متنوعة 🧠<br />
+                        حاول تجيب أعلى سكور وتكسر الدنيا 🔥
+                    </p>
+
+                    <!-- Start Button -->
+                    <a asp-controller="Quiz" asp-action="Register" asp-route-category="General"
+                       class="btn btn-lg w-100 py-3 mb-3 start-btn">
+                         ابدأ اللعب
+                    </a>
+
+                    <!-- Leaderboard -->
+                    <a asp-controller="Admin" asp-action="Winners"
+                       class="btn btn-outline-warning w-100 py-2 rounded-pill">
+                        🏆 شوف الترتيب
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .start-btn {
+        background: linear-gradient(135deg, #4f46e5, #22c55e);
+        color: white;
+        font-weight: bold;
+        border-radius: 16px;
+        transition: all 0.25s ease;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+    body {
+        background: #f8fafc;
+    }
+</style>
